@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Main Wrapper with Soft Gradient Background */
+.pricing-wrapper {
+  padding: 80px 20px;
+  text-align: center;
+  /* Beautiful, soft, modern SaaS gradient */
+  background: linear-gradient(180deg, #f6f8fd 0%, #e2e8f4 100%);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pricing-title {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 40px;
+  color: #0f172a;
+  letter-spacing: -1px;
+}
+
+/* --- THE TOGGLE BUTTONS --- */
+.billing-toggle {
+  margin-bottom: 60px;
+  background: #ffffff;
+  display: inline-flex;
+  padding: 6px;
+  border-radius: 50px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.billing-toggle button {
+  padding: 10px 24px;
+  border: none;
+  background: transparent;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.billing-toggle .active {
+  background: linear-gradient(90deg, #7b2ff7, #f107a3); /* Flowtica Brand Colors! */
+  color: white;
+  box-shadow: 0 4px 12px rgba(123, 47, 247, 0.3);
+}
+
+/* --- THE PRICING GRID --- */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1100px; /* THIS is what keeps the cards at a nice, perfect size! */
+  margin: 0 auto;
+}
+
+/* --- PRICING CARDS --- */
+.pricing-card {
+  background: #ffffff;
+  padding: 40px 25px; /* Slightly smaller padding for a neater look */
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 420px;
+  position: relative; /* Needed for the badge to sit on top */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border-color: #cbd5e1;
+}
+
+/* Most Popular Card Override */
+.pricing-card.popular {
+  border: 2px solid #7b2ff7;
+  transform: scale(1.03); /* Makes it pop out slightly larger */
+  box-shadow: 0 20px 40px rgba(123, 47, 247, 0.1);
+  z-index: 10;
+}
+
+.pricing-card.popular:hover {
+  transform: scale(1.03) translateY(-5px);
+}
+
+/* The "Most Popular" Badge */
+.badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #7b2ff7, #f107a3);
+  color: white;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(123, 47, 247, 0.3);
+  white-space: nowrap;
+}
+
+/* --- CARD TEXT --- */
+.plan-name {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #334155;
+}
+
+.price {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 30px;
+  color: #0f172a;
+}
+
+.price span {
+  font-size: 15px;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+/* --- FEATURES --- */
+.features {
+  text-align: left;
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex-grow: 1; /* Pushes the button to the bottom */
+}
+
+/* --- BUTTONS --- */
+.pricing-btn {
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+}
+
+.pricing-btn:hover {
+  background: #0f172a;
+  color: white;
+  border-color: #0f172a;
+}
+
+/* Most Popular Button Override */
+.pricing-card.popular .pricing-btn {
+  background: linear-gradient(90deg, #7b2ff7, #f107a3);
+  color: white;
+  border: none;
+}
+
+.pricing-card.popular .pricing-btn:hover {
+  box-shadow: 0 8px 20px rgba(123, 47, 247, 0.4);
+  transform: translateY(-2px);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .pricing-card.popular {
+    transform: scale(1); /* Stops it from overlapping on phones */
+  }
+  .pricing-card.popular:hover {
+    transform: translateY(-5px);
+  }
+}

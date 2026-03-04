@@ -1,0 +1,141 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#f6f7fb;
+}
+
+.navbar{
+  width:90%;
+  margin:20px auto;
+  padding:15px 30px;
+  background:#fff;
+  border-radius:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+
+
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#333;
+}
+
+.btn{
+  padding:10px 20px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(90deg,#6c3bff,#a855f7);
+  color:#fff;
+  cursor:pointer;
+}
+
+.hero{
+  text-align:center;
+  padding:60px 20px;
+}
+
+
+/* ===== META LOGOS CONTAINER ===== */
+
+.meta-logos {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  align-items: center;
+  padding: 60px 0 30px 0;
+  flex-wrap: wrap;
+}
+
+/* ===== INDIVIDUAL LOGO CARD ===== */
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 600;
+  color: #444;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Floating animation delay for each logo */
+.meta-item:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.meta-item:nth-child(3) {
+  animation-delay: 2s;
+}
+
+.meta-item:nth-child(4) {
+  animation-delay: 3s;
+}
+
+/* ===== LOGO IMAGE ===== */
+
+.meta-item img {
+  height: 45px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 10px;
+  transition: 0.4s ease;
+}
+
+/* Hover Effect */
+.meta-item:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(123, 47, 247, 0.2);
+}
+
+.meta-item:hover img {
+  transform: scale(1.1);
+}
+
+/* ===== FLOATING KEYFRAMES ===== */
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* ===== META PARTNER BADGE ===== */
+
+.meta-partner {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 40px;
+  font-size: 18px;
+  background: linear-gradient(90deg, #1877f2, #a033ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+

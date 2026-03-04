@@ -1,0 +1,924 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f3f4f6; 
+  color: #333;
+  min-height: 100vh;
+  /* padding-top: 70px;  <-- REMOVED: This was pushing the connect page down too far. We handle padding per page now. */
+}
+
+/* --- NAVIGATION --- */
+nav {
+  width: 100vw;
+  position: fixed; 
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;   
+  height: 70px;   
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  background: white; 
+  box-sizing: border-box;
+}
+
+/* --- AUTH & CARDS (Login/Register) --- */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh; 
+  padding: 90px 20px 20px; /* Added top padding here since body padding was removed */
+}
+
+.glass-card, .auth-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 100%; 
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
+  border: 1px solid #e5e7eb;
+  text-align: left; 
+  margin-bottom: 25px;
+}
+
+.auth-container .glass-card {
+  max-width: 400px;
+  text-align: center;
+}
+
+.input-group, .form-group {
+  margin-bottom: 15px;
+  position: relative;
+  text-align: left;
+}
+
+input, .form-control {
+  width: 100%;
+  padding: 12px 15px 12px 40px; 
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #333;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 1.1rem;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
+  color:white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.auth-link {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* --- DASHBOARD STYLES --- */
+.dashboard-container {
+  max-width: 1000px; 
+  margin: 0; 
+  padding: 0;
+  width: 100%;
+  padding-left:80px;
+  margin-left:50px;
+
+}
+
+.dashboard-header, .page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.dashboard-header h1, .page-title h1 {
+  font-size: 1.8rem;
+  color: #111827;
+  font-weight: 700;
+  margin-left:10px;
+  margin-top: 40px;
+}
+
+.btn-add {
+  background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* --- TABLE WRAPPERS --- */
+.table-wrapper, .dashboard-card {
+  background: rgb(249, 249, 249);
+  border-radius: 12px;
+  box-shadow: 0 7px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  overflow-x: auto;
+  width: 100%; 
+ padding-left:100px
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px; 
+}
+
+.styled-table th, 
+.styled-table td {
+  padding: 16px 24px;
+  text-align: left; 
+  border-bottom: 1px solid #f3f4f6;
+  color: #374151;
+}
+
+.styled-table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+.styled-table tr:hover {
+  background-color: #f9fafb;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-block;
+}
+
+/* --- PROFILE --- */
+.profile-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px; /* Added top padding */
+  padding-bottom: 50px;
+}
+
+.profile-card {
+  background: white;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  overflow: hidden;
+  border: 1px solid #f0f0f0;
+}
+
+.profile-header {
+  background: linear-gradient(135deg, #8a88b1 0%, #7c3aed 100%);
+  padding: 40px 20px;
+  text-align: center;
+  color: white;
+}
+
+.avatar-circle {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+.profile-body {
+  padding: 30px;
+}
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;   /* ✅ adds space below title */
+  margin-top: 10px;      /* optional: adds slight space above */
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.info-item label {
+  display: block;
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 5px;
+}
+
+.info-item p {
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.btn-logout {
+  width: 100%;
+  padding: 12px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* --- LAYOUT & SIDEBAR --- */
+.layout-row {
+  display: flex;
+  min-height: 100vh;
+  padding-top: 70px; /* Navbar height */
+}
+
+.sidebar {
+  width: 240px; 
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  height: calc(100vh - 70px); 
+  position: fixed;
+  top: 70px; 
+  left: 0;
+  z-index: 900;
+  overflow-y: auto;
+}
+
+.menu-label {
+  padding: 20px 25px 10px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #9ca3af;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 25px;
+  color: #4b5563;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s;
+  border-left: 4px solid transparent;
+}
+
+.sidebar-item:hover {
+  background-color: #f9fafb;
+  color: #4f46e5;
+}
+
+.sidebar-item.active {
+  background-color: #eff6ff;
+  color: #4f46e5;
+  border-left: 4px solid #4f46e5;
+}
+
+.sidebar-icon {
+  margin-right: 12px;
+  font-size: 1.2rem;
+}
+
+.main-content {
+  margin-left: 240px; 
+  padding: 40px;
+  width: calc(100% - 240px);
+  background: #f3f4f6;
+  min-height: calc(100vh - 70px);
+  text-align: left; 
+}
+
+.force-left {
+  margin-left: 0 !important;    
+  margin-right: auto !important; 
+  width: 100%;                 
+  max-width: 1100px;           
+  align-self: flex-start;      
+}
+
+.compact-container {
+  padding-left: 20px !important; 
+  padding-right: 20px !important;
+}
+
+.mobile-menu-btn, .mobile-overlay, .mobile-close-btn {
+  display: none;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 85px !important;    
+    left: 15px !important;   
+    right: auto !important;  
+    z-index: 2001 !important;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  }
+
+  .sidebar {
+    position: fixed !important;
+    top: 0; 
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    background: white;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 2000 !important;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+  }
+
+  .sidebar.open {
+    transform: translateX(0) !important;
+  }
+
+  .mobile-close-btn {
+    display: block !important;
+  }
+
+  .mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1999;
+    backdrop-filter: blur(2px);
+  }
+  
+  .mobile-overlay.show {
+    display: block !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 20px;
+    padding-top: 140px; 
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
+
+
+/* 1. Main Container (The Gradient Banner Background) */
+.connect-page-container {
+  display: flex;
+  justify-content: flex;
+  align-items: flex-start; /* Aligns content to top */
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+  
+  /* Pushing it down so the "Card" starts lower */
+  padding-top: 60px; 
+
+  /* The soft purple/pink gradient background (The Banner) */
+  background: linear-gradient(135deg, #f3e7ff 0%, #eef2ff 50%, #ffeef5 100%);
+}
+
+/* 2. The White Card Wrapper (Rounded Corners) */
+.connect-card-wrapper {
+  display: flex;
+  width: 90%;
+  max-width: 1300px;
+  height: 90vh; /* Takes up most of the screen */
+  background-color: #ffffff;
+  
+  /* --- KEY CHANGE: ROUNDED TOP CORNERS --- */
+  border-top-left-radius: 40px;
+  border-top-right-radius: 40px;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+
+  /* Shadow to lift it off the gradient background */
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* Left Side Content */
+.connect-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8%; /* Spacious padding */
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #2f4769; 
+  margin-bottom: 1rem;
+}
+
+/* Gradient Text for "Kick Things Off!" */
+.highlight {
+  background: linear-gradient(90deg, #2b949c, #7195e2);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: #4b5563; 
+  margin-bottom: 3rem;
+  line-height: 1.5;
+}
+
+/* 3. THE BUTTON CARD (Pill Shape) */
+.channels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 450px;
+}
+
+.channel-card-btn {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff; /* Clean White */
+  border: 1px solid #f3f4f6;
+  
+  /* --- PILL SHAPE ROUNDING --- */
+  border-radius: 50px; 
+  
+  padding: 18px 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  
+  /* Soft Shadow */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 
+              0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.channel-card-btn:hover {
+  background-color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.08);
+  border-color: #d1d5db;
+}
+
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+}
+
+.channel-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Right Side Image Section */
+.connect-image-section {
+  flex: 1;
+  display: flex;
+  align-items: flex-middle; /* Align image to bottom */
+  justify-content: center;
+  position: relative;
+  background-color: #ffffff;
+}
+
+.hero-image {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+/* Mobile Responsiveness for Connect Page */
+@media (max-width: 900px) {
+  .connect-page-container {
+    padding-top: 20px;
+    align-items: center;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .connect-card-wrapper {
+    flex-direction: column;
+    width: 95%;
+    border-radius: 30px; /* Fully rounded on mobile */
+    height: auto;
+    min-height: 80vh;
+  }
+
+  .connect-content {
+    padding: 60px 30px;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .connect-image-section {
+    display: none; 
+  }
+  
+  .hero-title {
+    font-size: 2.5rem;
+  }
+}
+/* --- FORCE DASHBOARD LAYOUT (Fix for Automation Page) --- */
+
+/* 1. Ensure the wrapper allows scrolling and doesn't center everything */
+.dashboard-wrapper {
+  display: block;        /* Stops flexbox centering */
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  position: relative;
+}
+
+/* 2. The Main Content Area (Where your Automation cards go) */
+.main-content {
+  margin-left: 120px;    /* Pushes content to the right of the sidebar */
+  padding: 15px;         /* Breathing room inside */
+  width: calc(100% - 240px); /* Takes remaining width */
+  text-align: left;      /* Forces text to start from the left, not center */
+  min-height: 100vh;
+}
+
+/* 3. Mobile Adjustment (When sidebar is hidden) */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0 !important; /* Sidebar is gone, so remove margin */
+    width: 100% !important;
+    padding: 20px;
+    padding-top: 100px; /* Space for the top toggle button */
+  }
+}
+
+/*Home content*/
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  box-sizing: border-box;
+  width: auto; /* Changed from 100% so it respects your sidebar */
+  max-width: 1200px; /* Keeps it from stretching too wide on large monitors */
+  margin: 0 auto; /* Centers the content nicely */
+  margin-left:150px;
+}
+  
+
+
+.dashboard-card {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Checklist Card */
+.checklist-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.checklist-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f3f4f6;
+  align-items: center;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.checklist-item:last-child { border-bottom: none; }
+
+.checklist-item.active-step {
+  align-items: flex-start;
+}
+
+.radio-circle {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e5e7eb;
+  border-radius: 50%;
+  margin-top: 2px;
+}
+
+.step-content h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+}
+
+.step-content p {
+  margin: 0 0 16px 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.btn-create-automation {
+  background-color: #0f172a;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Reusable Header for Cards */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.icon-purple { color: #a855f7; }
+
+.btn-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+}
+
+/* Funnel Card */
+.funnel-card {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 40px; 
+}
+
+.funnel-metrics {
+  display: flex;
+  justify-content: space-between;
+}
+
+.metric-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.border-left {
+  border-left: 1px solid #f3f4f6;
+  padding-left: 24px;
+}
+
+.metric-label {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.metric-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.funnel-gradient-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  background: linear-gradient(to right, #93c5fd, #67e8f9, #5eead4);
+}
+
+/* Analytics Card */
+.analytics-body {
+  display: flex;
+  gap: 24px;
+  min-height: 200px;
+}
+
+.analytics-sidebar {
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.analytics-metric {
+  padding-left: 12px;
+  border-left: 2px solid transparent;
+}
+
+.analytics-metric.active-metric {
+  border-left: 2px solid #a855f7;
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.metric-big {
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.metric-sub {
+  font-size: 12px;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.analytics-chart-area {
+  flex: 1;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+/* --- LEADS ROW UI --- */
+.leads-container {
+  max-width: 1100px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.leads-header {
+  display: flex;
+  align-items: center;
+  padding: 0 20px 12px 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.leads-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lead-row {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px; /* The rounded pill shape */
+  padding: 12px 24px 12px 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.2s;
+}
+
+.lead-row:hover {
+  border-color: #d1d5db;
+}
+
+.empty-row {
+  justify-content: center;
+  padding: 40px;
+  color: #6b7280;
+}
+
+/* Column Widths */
+.lead-col {
+  display: flex;
+  align-items: center;
+}
+.col-username { width: 40%; }
+.col-id { width: 20%; }
+.col-source { width: 20%; }
+.col-date { width: 20%; justify-content: flex-end; } /* Pushes date to the right */
+
+/* Inner Row Elements */
+.lead-green-icon {
+  width: 32px;
+  height: 32px;
+  background-color: #ecfdf5; /* Light green */
+  color: #10b981; /* Dark green icon */
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.lead-gray-box {
+  width: 42px;
+  height: 42px;
+  background-color: #f3f4f6; /* Light gray */
+  color: #9ca3af;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.lead-name {
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-muted {
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+.lead-badge-live {
+  background-color: #ecfdf5; /* Matches the image badge */
+  color: #059669;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}

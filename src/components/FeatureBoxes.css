@@ -1,0 +1,71 @@
+.feature-section {
+  min-height: 100vh;
+  background-image: url("../assets/BGG.png");
+  padding: 100px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feature-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.title {
+  font-weight: bold;
+  color: #202e33;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #13b7ed;
+  max-width: 600px;
+  margin: auto;
+}
+
+.boxes-container {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.box {
+  width: 280px;
+  height: 320px;
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  color: rgb(103, 96, 96);
+  animation: float 4s ease-in-out infinite;
+  transition: 0.4s;
+}
+
+.box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(8, 19, 19, 0.5);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.icon-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #00f0ff, #ff00f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  margin: 0 auto 20px auto;
+  color: white;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+}

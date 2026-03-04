@@ -1,0 +1,107 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Admin User",
+      "email": "admin@test.com",
+      "password": "123",
+      "plan": "free",
+      "instagramId": "insta_123",
+      "pageId": "page_555",
+      "pageAccessToken": "token_abc"
+    },
+    {
+      "id": "6b38",
+      "name": "Deepali",
+      "email": "Deepali@gmail.com",
+      "password": "1111",
+      "instagramId": "Deepali",
+      "pageId": "1111",
+      "pageAccessToken": "0000",
+      "plan": "free",
+      "createdAt": "2026-02-14T07:21:09.118Z"
+    },
+    {
+      "id": "b112",
+      "name": "Xyz",
+      "email": "xyz@gmail.com",
+      "password": "1212",
+      "instagramId": "xxx",
+      "pageId": "1111",
+      "pageAccessToken": "9895",
+      "plan": "free",
+      "createdAt": "2026-02-14T09:25:52.201Z"
+    }
+  ],
+  "leads": [
+    {
+      "id": "101",
+      "userId": "1",
+      "instagramUserId": "insta_998877",
+      "username": "sarah_designer",
+      "source": "Instagram DM",
+      "createdAt": "2026-02-15T14:30:00.000Z"
+    },
+    {
+      "id": "102",
+      "userId": "1",
+      "instagramUserId": "insta_112233",
+      "username": "mike_business",
+      "source": "Comment Reply",
+      "createdAt": "2026-02-16T09:15:00.000Z"
+    }
+  ],
+  "automations": [
+    {
+      "id": "1",
+      "userId": "1",
+      "keyword": "price",
+      "replyMessage": "Our basic plan starts at $10/month.",
+      "isActive": true,
+      "createdAt": "2026-02-14T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "userId": "1",
+      "keyword": "hello",
+      "replyMessage": "Hi there! How can I help you today?",
+      "isActive": true,
+      "createdAt": "2026-02-15T12:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "userId": "1",
+      "keyword": "discount",
+      "replyMessage": "Use code SAVE20 for 20% off!",
+      "isActive": false,
+      "createdAt": "2026-02-16T09:30:00.000Z"
+    },
+    {
+      "id": "af6f",
+      "keyword": "Pp",
+      "replyMessage": "$2990",
+      "isActive": true,
+      "userId": "1",
+      "createdAt": "2026-02-16T10:47:48.773Z"
+    },
+    {
+      "id": "6438",
+      "keyword": "discount",
+      "replyMessage": "20%",
+      "isActive": true,
+      "userId": "1",
+      "createdAt": "2026-02-25T18:24:57.852Z"
+    }
+  ],
+  "metrics": {
+    "funnel": {
+      "messages": 1250,
+      "seen": 840,
+      "pressed": 301
+    },
+    "analytics": {
+      "newFollowers": 45,
+      "totalMessages": 89
+    }
+  }
+}

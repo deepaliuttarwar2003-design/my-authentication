@@ -1,0 +1,145 @@
+.hero-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/BG.png");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.1);
+  animation: zoomBg 15s ease-in-out infinite alternate;
+}
+
+@keyframes zoomBg {
+  0% { transform: scale(1.1); }
+  100% { transform: scale(1.2); }
+}
+
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(159, 193, 240, 0.6), rgba(0,0,0,0.7));
+}
+
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeUp 1.5s ease forwards;
+}
+
+.hero-title {
+  font-size: 56px;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.2;
+  color: #04333f
+}
+
+.highlight {
+  background: linear-gradient(90deg, #1f22da, #2e0f53);
+  -webkit-background-clip: text;
+  background-clip:text ;
+  -webkit-text-fill-color: transparent;
+
+}
+
+.hero-subtitle {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 400;
+  font-family: "Poppins", sans-serif;
+  color: #041c22
+}
+
+.hero-btn {
+  margin-top: 30px !important;
+  padding: 12px 30px !important;
+  font-weight: 600 !important;
+  background: linear-gradient(90deg, #3d3345, #6366f1) !important;
+  border-radius: 30px !important;
+}
+
+
+.floating-card {
+  position: absolute;
+  background: rgba(238, 228, 228, 0.1);
+  backdrop-filter: blur(12px);
+  padding: 12px 18px;
+  border-radius: 16px;
+  font-size: 14px;
+  animation: float 6s ease-in-out infinite;
+  z-index: 2;
+}
+
+.card-one {
+  top: 30%;
+  left: 15%;
+}
+
+.card-two {
+  top: 50%;
+  right: 18%;
+  animation-delay: 2s;
+}
+
+.card-three {
+  bottom: 20%;
+  left: 40%;
+  animation-delay: 3s;
+}
+
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- RESPONSIVE DESIGN FOR MOBILE & TABLETS --- */
+@media (max-width: 768px) {
+  
+  .hero-content {
+    width: 100%; /* Prevents container from stretching off-screen */
+    padding: 0 20px;
+    box-sizing: border-box; /* Keeps padding inside the screen bounds */
+  }
+
+  .hero-title {
+    font-size: 32px !important; /* !important forces Material-UI to shrink the text */
+    line-height: 1.2 !important;
+    white-space: normal !important; /* Forces long text to wrap to the next line */
+  }
+
+  .hero-subtitle {
+    font-size: 16px !important;
+    padding: 0 10px !important;
+  }
+
+  .floating-card {
+    display: none !important; /* Hides the cards so they don't overlap */
+  }
+}

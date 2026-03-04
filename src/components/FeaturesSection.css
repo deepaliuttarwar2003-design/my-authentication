@@ -1,0 +1,125 @@
+
+.features-section {
+  padding: 140px 20px;
+  background: radial-gradient(circle at center, #0f172a, #020617);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+
+.chat-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+
+.connection-line {
+  position: absolute;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #6366f1);
+  top: 50%;
+  left: 20%;
+  animation: pulseLine 2s infinite alternate;
+}
+
+@keyframes pulseLine {
+  from { opacity: 0.3; transform: scaleX(0.8); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+
+.avatar-block {
+  position: relative;
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 3px solid #6366f1;
+  object-fit: cover;
+  box-shadow: 0 0 60px rgba(99,102,241,0.7);
+  animation: glow 3s infinite ease-in-out;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 30px rgba(99,102,241,0.4); }
+  50% { box-shadow: 0 0 80px rgba(139,92,246,0.9); }
+  100% { box-shadow: 0 0 30px rgba(99,102,241,0.4); }
+}
+
+
+.bubble {
+  position: absolute;
+  max-width: 240px;
+  padding: 12px 18px;
+  border-radius: 25px;
+  font-size: 14px;
+  backdrop-filter: blur(12px);
+  font-weight: 500;
+  animation: float 4s ease-in-out infinite, fadeIn 0.6s ease forwards;
+}
+
+
+.bubble-left {
+  left: 0;
+  background: rgba(99,102,241,0.15);
+  color: #c7d2fe;
+}
+
+
+.bubble-right {
+  right: 0;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: white;
+}
+
+
+.bubble1 { top: -60px; }
+.bubble2 { top: 20px; }
+.bubble3 { top: 100px; }
+
+.bubble4 { top: -60px; }
+.bubble5 { top: 20px; }
+.bubble6 { top: 100px; }
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+@media (max-width: 768px) {
+  .chat-container {
+    flex-direction: column;
+    gap: 100px;
+  }
+
+  .connection-line {
+    display: none;
+  }
+
+  .bubble {
+    position: static;
+    margin-top: 15px;
+  }
+}
